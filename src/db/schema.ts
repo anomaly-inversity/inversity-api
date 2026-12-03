@@ -1,0 +1,57 @@
+import {
+  doublePrecision,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar,
+} from "drizzle-orm/pg-core";
+
+export const timestampsColumn = {
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp()
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+};
+
+export const documentStatusEnum = pgEnum("documentStatusEnum", [
+  "pending",
+  "inProgress",
+  "failed",
+  "success",
+]);
+
+export const usersTable = pgTable("users", {
+  id: uuid().primaryKey().notNull().defaultRandom(),
+  email: varchar().notNull(),
+  name: varchar().notNull().unique(),
+  password: text().notNull(),
+  ...timestampsColumn,
+});
+
+export const documentsTable = pgTable("documents", {
+  id: uuid().primaryKey().notNull().defaultRandom(),
+  userId: uuid()
+    .notNull()
+    .references(() => usersTable.id),
+  title: varchar().notNull(),
+  filePath: varchar().notNull(),
+  aiSummary: text(),
+  aiScore: doublePrecision(),
+  status: documentStatusEnum().notNull().default("pending"),
+  ...timestampsColumn,
+});
+
+export const documentReviewsTable = pgTable("documentReviews", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  documentId: uuid()
+    .notNull()
+    .references(() => documentsTable.id),
+  sentence: text().notNull(),
+  aiScore: doublePrecision().notNull().default(0),
+  page: integer().notNull().default(1),
+  paragraph: integer().notNull().default(1),
+});

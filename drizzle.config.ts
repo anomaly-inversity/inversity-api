@@ -1,0 +1,11 @@
+import { config } from "@/core/config";
+import { defineConfig } from "drizzle-kit";
+
+export default defineConfig({
+  out: "./drizzle",
+  schema: "./src/db/index.ts",
+  dialect: "postgresql",
+  dbCredentials: {
+    url: config.db.url,
+  },
+});
