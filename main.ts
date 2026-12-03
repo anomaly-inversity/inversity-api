@@ -1,8 +1,9 @@
 import { config } from "@/core/config";
+import { logger } from "@/core/log";
 import { Elysia } from "elysia";
 
 const app = new Elysia()
   .get("/", () => ({ hello: "Bun👋" }))
   .listen(config.app.port);
 
-console.log(`Application listening on ${app.server!.url}`);
+logger.info(`Application listening on ${app.server!.url}`);
