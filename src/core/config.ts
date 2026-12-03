@@ -7,7 +7,7 @@ export const config = {
     port: Number(process.env.PORT || 8000),
   },
   log: {
-    level: process.env.LOG_LEVEL || "debug",
+    level: (process.env.LOG_LEVEL || "debug").toLowerCase(),
   },
   db: {
     url: `postgresql://${process.env.DB_USER || "root"}:${process.env.DB_PASSWORD || ""}@${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "5432"}/${process.env.DB_NAME || "inversity"}`,

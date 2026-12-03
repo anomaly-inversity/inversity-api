@@ -1,9 +1,10 @@
 import { config } from "@/core/config";
 import { logger } from "@/core/log";
-import { Elysia } from "elysia";
+import { createRouter } from "@/core/route";
+import openapi from "@elysiajs/openapi";
 
-const app = new Elysia()
-  .get("/", () => ({ hello: "Bun👋" }))
+const app = createRouter()
+  .use(openapi({ path: "/docs" }))
   .listen(config.app.port);
 
 logger.info(`Application listening on ${app.server!.url}`);
