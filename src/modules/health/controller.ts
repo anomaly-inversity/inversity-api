@@ -1,17 +1,14 @@
+import { docDetail, ok } from "@/util/api";
 import Elysia from "elysia";
 
 export function healthController() {
   return new Elysia({ prefix: "/health" }).get(
     "/",
     () => {
-      return {
-        message: "Helo world",
-      };
+      return ok("Hello world");
     },
     {
-      detail: {
-        summary: "Check Health",
-      },
+      detail: docDetail("Hello World"),
     },
   );
 }

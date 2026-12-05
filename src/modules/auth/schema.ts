@@ -7,4 +7,10 @@ export const RegisterInput = t.Object({
   passwordConfirmation: t.String(),
 });
 
+export const LoginInput = t.Object({
+  email: t.String(),
+  password: t.String(),
+});
+
+export type LoginInput = Static<typeof LoginInput>;
 export type RegisterInput = Static<typeof RegisterInput>;
