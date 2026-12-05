@@ -1,13 +1,11 @@
-import { createAuthRoute } from "@/modules/auth/route";
-import { createHealthRoute } from "@/modules/health/route";
+import { authController } from "@/modules/auth/controller";
+import { healthController } from "@/modules/health/controller";
 import Elysia from "elysia";
-
-const routes = [createHealthRoute(), createAuthRoute()];
 
 export function createRouter() {
   const app = new Elysia();
 
-  app.use(routes);
+  app.use(healthController()).use(authController());
 
   return app;
 }

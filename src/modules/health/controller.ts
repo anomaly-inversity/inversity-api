@@ -1,6 +1,6 @@
 import Elysia from "elysia";
 
-export function createHealthRoute() {
+export function healthController() {
   return new Elysia({ prefix: "/health" }).get(
     "/",
     () => {

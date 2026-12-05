@@ -1,7 +1,7 @@
 import Elysia from "elysia";
 import { RegisterInput } from "./schema";
 
-export function createAuthRoute() {
+export function authController() {
   return new Elysia({ prefix: "/auth", tags: ["Authentication"] }).post(
     "/register",
     (c) => {
@@ -12,7 +12,7 @@ export function createAuthRoute() {
     {
       body: RegisterInput,
       detail: {
-        summary: "Register",
+        summary: "Registration",
       },
     },
   );
