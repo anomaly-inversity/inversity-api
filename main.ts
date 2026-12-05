@@ -1,26 +1,9 @@
 import { config } from "@/core/config";
-import { logger } from "@/core/log";
+import { logger, loggerAls } from "@/util/log";
 import { createRouter } from "@/core/route";
-import openapi, { fromTypes } from "@elysiajs/openapi";
 
-const app = createRouter()
-  .use(
-    openapi({
-      path: "/docs",
-      references: fromTypes(),
-      documentation: {
-        components: {
-          securitySchemes: {
-            "Bearer Auth": {
-              type: "http",
-              scheme: "bearer",
-              bearerFormat: "jwt",
-            },
-          },
-        },
-      },
-    }),
-  )
-  .listen(config.app.port);
-
-logger.info(`Application listening on ${app.server!.url}`);
+loggerAls.run(new Map(), () => {
+  createRouter().listen(config.app.port, (server) => {
+    logger.info(`Application listening on ${server.url}`);
+  });
+});
