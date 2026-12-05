@@ -1,8 +1,8 @@
 import { docDetail, ok } from "@/util/api";
-import Elysia from "elysia";
+import { controller } from "@/util/controller";
 
 export function healthController() {
-  return new Elysia({ prefix: "/health" }).get(
+  return controller({ prefix: "/health" }).get(
     "/",
     () => {
       return ok("Hello world");
