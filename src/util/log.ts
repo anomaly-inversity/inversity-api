@@ -13,15 +13,6 @@ export const getLoggerAlsContext = () => {
 export const logger = pino({
   level: config.log.level,
   base: null,
-  transport:
-    config.isDevelopment() && false
-      ? {
-          target: "pino-pretty",
-          options: {
-            ignore: "hostname,pid",
-          },
-        }
-      : undefined,
   mixin() {
     const store = getLoggerAlsContext();
     return store
