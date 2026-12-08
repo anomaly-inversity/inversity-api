@@ -1,11 +1,11 @@
-import { compareSync, hashSync } from "bcrypt";
+import { compare, hashSync } from "bcrypt";
 
-const salt = 12;
-
-export function passwordHash(value: string) {
-  return hashSync(value, salt);
-}
-
-export function passwordVerify(value: string, hashValue: string) {
-  return compareSync(value, hashValue);
-}
+export const password = {
+  salt: 12,
+  hash(value: string) {
+    return hashSync(value, this.salt);
+  },
+  verify(value: string, hashValue: string) {
+    return compare(value, hashValue);
+  },
+};

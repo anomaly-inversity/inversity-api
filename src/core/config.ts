@@ -30,6 +30,7 @@ export const config = {
       region: process.env.S3_REGION || "asia-east-1",
       accessId: process.env.S3_ACCESS_ID || "",
       secretKey: process.env.S3_SECRET_KEY || "",
+      bucketName: process.env.S3_BUCKET || "inversity",
     },
   },
   isDevelopment() {

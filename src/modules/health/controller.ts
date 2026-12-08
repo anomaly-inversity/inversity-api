@@ -1,14 +1,15 @@
-import { docDetail, ok } from "@/util/api";
+import { api } from "@/util/api";
 import { controller } from "@/util/controller";
+import { doc } from "@/util/doc";
 
 export function healthController() {
   return controller({ prefix: "/health" }).get(
     "/",
     () => {
-      return ok("Hello world");
+      return api.success("Hello world");
     },
     {
-      detail: docDetail("Hello World"),
+      detail: doc.detail("Hello World"),
     },
   );
 }

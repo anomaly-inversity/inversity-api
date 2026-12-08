@@ -1,6 +1,7 @@
-import { docDetail, ok } from "@/util/api";
 import { controller } from "@/util/controller";
 import { UpdateProfileInput } from "./schema";
+import { api } from "@/util/api";
+import { doc } from "@/util/doc";
 
 export function profileController() {
   return controller({
@@ -12,20 +13,20 @@ export function profileController() {
     .get(
       "/",
       () => {
-        return ok("Profile fetched");
+        return api.success("Profile fetched");
       },
       {
-        detail: docDetail("Get Profile"),
+        detail: doc.detail("Get Profile"),
       },
     )
     .put(
       "/",
       () => {
-        return ok("Profile updated");
+        return api.success("Profile updated");
       },
       {
         body: "UpdateProfileInput",
-        detail: docDetail("Update Profile"),
+        detail: doc.detail("Update Profile"),
       },
     );
 }

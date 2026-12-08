@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db, usersTable } from "..";
 import { Seeder } from "./type";
-import { passwordHash } from "@/util/password";
+import { password } from "@/util/password";
 
 export class UserSeeder implements Seeder {
   name = "user-seeder";
@@ -11,7 +11,7 @@ export class UserSeeder implements Seeder {
       id: "123e4567-e89b-12d3-a456-426614174000",
       email: "user@demo.com",
       name: "Muhammad Izza Alfiansyah",
-      password: passwordHash("user"),
+      password: password.hash("user"),
     };
 
     const [isExist] = await db

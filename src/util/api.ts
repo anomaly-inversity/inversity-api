@@ -1,19 +1,22 @@
-import { DocumentDecoration } from "elysia";
-
-export interface ApiResponse<T = any> {
+export interface SuccessResponse<T = any> {
   message: string;
   data?: T;
 }
 
-export function ok<T = any>(message: string, data?: T): ApiResponse<T> {
-  return {
-    message,
-    data,
-  };
+export interface FailResponse {
+  errors: string[];
 }
 
-export function docDetail(title: string): DocumentDecoration {
-  return {
-    summary: title,
-  };
-}
+export const api = {
+  success<T = any>(message: string, data?: T): SuccessResponse<T> {
+    return {
+      message,
+      data,
+    };
+  },
+  fail(errors: string[]): FailResponse {
+    return {
+      errors,
+    };
+  },
+};

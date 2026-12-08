@@ -4,22 +4,25 @@ import pino from "pino";
 
 type LogContext = "requestId" | "userId";
 
-export const loggerAls = new AsyncLocalStorage<Map<LogContext, any>>();
-
-export const getLoggerAlsContext = () => {
-  return loggerAls.getStore();
-};
-
-export const logger = pino({
-  level: config.log.level,
-  base: null,
-  mixin() {
-    const store = getLoggerAlsContext();
-    return store
-      ? {
-          requestId: store.get("requestId"),
-          userId: store.get("userId"),
-        }
-      : {};
+export const log = {
+  localStorage: new AsyncLocalStorage<Map<LogContext, any>>(),
+  get context() {
+    return this.localStorage.getStore();
   },
-});
+  get logger() {
+    const ctx = this.context;
+
+    return pino({
+      level: config.log.level,
+      base: null,
+      mixin() {
+        return ctx
+          ? {
+              requestId: ctx.get("requestId"),
+              userId: ctx.get("userId"),
+            }
+          : {};
+      },
+    });
+  },
+};

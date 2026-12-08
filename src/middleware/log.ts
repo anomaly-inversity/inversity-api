@@ -1,11 +1,11 @@
-import { getLoggerAlsContext, logger } from "@/util/log";
+import { log } from "@/util/log";
 import Elysia from "elysia";
 import { v4 } from "uuid";
 
 export function logMiddleware() {
   return new Elysia()
     .onBeforeHandle(() => {
-      const store = getLoggerAlsContext();
+      const store = log.context;
       store?.set("requestId", v4());
     })
     .onAfterHandle((c) => {
@@ -13,7 +13,7 @@ export function logMiddleware() {
       const method = c.request.method;
       const status = c.set.status;
 
-      logger.info({
+      log.logger.info({
         status,
         path,
         method,

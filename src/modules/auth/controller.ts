@@ -1,6 +1,7 @@
 import { controller } from "@/util/controller";
 import { LoginInput, RegisterInput } from "./schema";
-import { docDetail, ok } from "@/util/api";
+import { doc } from "@/util/doc";
+import { api } from "@/util/api";
 
 export function authController() {
   return controller({ prefix: "/auth", tags: ["Authentication"] })
@@ -9,30 +10,30 @@ export function authController() {
     .post(
       "/register",
       (c) => {
-        return ok("Registration sucessfully");
+        return api.success("Registration sucessfully");
       },
       {
         body: "RegisterInput",
-        detail: docDetail("Registration"),
+        detail: doc.detail("Registration"),
       },
     )
     .post(
       "/login",
       (c) => {
-        return ok("Login successfully");
+        return api.success("Login successfully");
       },
       {
         body: "LoginInput",
-        detail: docDetail("Login"),
+        detail: doc.detail("Login"),
       },
     )
     .use(
       controller({ authorized: true }).post(
         "/logout",
         () => {
-          return ok("Logout successfully");
+          return api.success("Logout successfully");
         },
-        { detail: docDetail("Logout") },
+        { detail: doc.detail("Logout") },
       ),
     );
 }

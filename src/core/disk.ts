@@ -9,5 +9,6 @@ export function createS3Disk() {
       accessKeyId: config.disk.s3.accessId,
       secretAccessKey: config.disk.s3.secretKey,
     },
+    forcePathStyle: true,
   });
 }

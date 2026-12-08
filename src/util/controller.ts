@@ -7,7 +7,7 @@ interface ControllerProps {
 export function controller<const T extends string>({
   authorized,
   ...props
-}: ControllerProps & ElysiaConfig<T>) {
+}: ControllerProps & ElysiaConfig<T> = {}) {
   return new Elysia({
     detail: {
       security: authorized
