@@ -6,6 +6,7 @@ import { storageController } from "@/modules/storage/controller";
 import openapi, { fromTypes } from "@elysiajs/openapi";
 import Elysia from "elysia";
 import { config } from "./config";
+import { documentController } from "@/modules/document/controller";
 
 export function createRouter() {
   const app = new Elysia()
@@ -15,7 +16,8 @@ export function createRouter() {
         .use(healthController())
         .use(storageController())
         .use(authController())
-        .use(profileController()),
+        .use(profileController())
+        .use(documentController()),
     )
 
     .use(

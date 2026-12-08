@@ -4,6 +4,7 @@ import {
   CreateBucketCommand,
   DeleteObjectCommand,
   GetObjectCommand,
+  HeadObjectCommand,
   PutObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
@@ -11,12 +12,26 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 export const s3Disk = {
   client: createS3Disk(),
   bucketName: config.disk.s3.bucketName,
-  async createBucket() {
+  async createBucket(): Promise<void> {
     await this.client.send(
       new CreateBucketCommand({
         Bucket: this.bucketName,
       }),
     );
+  },
+  async fileExist(key: string): Promise<boolean> {
+    try {
+      await this.client.send(
+        new HeadObjectCommand({
+          Bucket: this.bucketName,
+          Key: key,
+        }),
+      );
+
+      return true;
+    } catch (_) {
+      return false;
+    }
   },
   getCommand(key: string) {
     return new GetObjectCommand({
