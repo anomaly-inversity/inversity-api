@@ -5,6 +5,7 @@ import { profileController } from "@/modules/profile/controller";
 import { storageController } from "@/modules/storage/controller";
 import openapi, { fromTypes } from "@elysiajs/openapi";
 import Elysia from "elysia";
+import { config } from "./config";
 
 export function createRouter() {
   const app = new Elysia();
@@ -23,6 +24,10 @@ export function createRouter() {
         path: "/docs",
         references: fromTypes(),
         documentation: {
+          info: {
+            title: config.app.name,
+            version: "1.0.0",
+          },
           components: {
             securitySchemes: {
               "Bearer Auth": {

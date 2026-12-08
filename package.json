@@ -2,7 +2,7 @@
   "name": "inversity-api",
   "type": "module",
   "scripts": {
-    "start": "bun run --watch main.ts",
+    "start": "bun run --watch src/index.ts",
     "seed": "bun run src/db/seed/index.ts",
     "typecheck": "tsc"
   },
