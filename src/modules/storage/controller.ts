@@ -1,4 +1,4 @@
-import { controller } from "@/util/controller";
+import { controller } from "@/base/controller";
 import { StorageInput } from "./schema";
 import { s3Disk } from "@/util/disk";
 import { api } from "@/util/api";

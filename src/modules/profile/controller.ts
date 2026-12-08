@@ -1,4 +1,4 @@
-import { controller } from "@/util/controller";
+import { controller } from "@/base/controller";
 import { UpdateProfileInput } from "./schema";
 import { api } from "@/util/api";
 import { doc } from "@/util/doc";

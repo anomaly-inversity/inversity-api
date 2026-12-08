@@ -8,9 +8,8 @@ import Elysia from "elysia";
 import { config } from "./config";
 
 export function createRouter() {
-  const app = new Elysia();
+  const app = new Elysia()
 
-  app
     .use(
       logMiddleware()
         .use(healthController())
