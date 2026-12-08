@@ -15,6 +15,10 @@ export const log = {
     return pino({
       level: config.log.level,
       base: null,
+      redact: {
+        paths: ["*.password", "*.token"],
+        censor: "*redacted*",
+      },
       mixin() {
         return ctx
           ? {

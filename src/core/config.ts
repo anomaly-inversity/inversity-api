@@ -1,5 +1,3 @@
-import "dotenv/config";
-
 export const config = {
   app: {
     name: process.env.APP_NAME || "Inversity",
@@ -27,7 +25,7 @@ export const config = {
   disk: {
     s3: {
       endpoint: process.env.S3_ENDPOINT || "http://localhost:9000",
-      region: process.env.S3_REGION || "asia-east-1",
+      region: process.env.S3_REGION || "us-east-1",
       accessId: process.env.S3_ACCESS_ID || "",
       secretKey: process.env.S3_SECRET_KEY || "",
       bucketName: process.env.S3_BUCKET || "inversity",

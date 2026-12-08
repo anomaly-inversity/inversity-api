@@ -1,13 +1,11 @@
 import { controller } from "@/util/controller";
 import { StorageInput } from "./schema";
-import { createS3Disk } from "@/core/disk";
-import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { s3Disk } from "@/util/disk";
 import { api } from "@/util/api";
 import { doc } from "@/util/doc";
 
 export function storageController() {
-  return controller({ prefix: "/storage" }).post(
+  return controller({ prefix: "/storage", tags: ["Storage"] }).post(
     "/presigned-url",
     async (c) => {
       const { key, action, contentType } = c.body;
@@ -35,7 +33,7 @@ export function storageController() {
       return api.success("Presigned url generated", { url });
     },
     {
-      detail: doc.detail("Storage"),
+      detail: doc.detail("Get Presigned Url"),
       body: StorageInput,
     },
   );

@@ -9,6 +9,18 @@ export function logMiddleware() {
       store?.set("requestId", v4());
     })
     .onAfterHandle((c) => {
+      let params = {};
+      if (c.query) {
+        params = {
+          ...c.query,
+        };
+      }
+      if (c.body) {
+        params = {
+          ...c.body,
+        };
+      }
+
       const path = c.path;
       const method = c.request.method;
       const status = c.set.status;
@@ -17,6 +29,7 @@ export function logMiddleware() {
         status,
         path,
         method,
+        params,
       });
     });
 }

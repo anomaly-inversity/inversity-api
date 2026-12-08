@@ -1,6 +1,7 @@
 import { config } from "@/core/config";
 import { createS3Disk } from "@/core/disk";
 import {
+  CreateBucketCommand,
   DeleteObjectCommand,
   GetObjectCommand,
   PutObjectCommand,
@@ -10,6 +11,13 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 export const s3Disk = {
   client: createS3Disk(),
   bucketName: config.disk.s3.bucketName,
+  async createBucket() {
+    await this.client.send(
+      new CreateBucketCommand({
+        Bucket: this.bucketName,
+      }),
+    );
+  },
   getCommand(key: string) {
     return new GetObjectCommand({
       Bucket: this.bucketName,

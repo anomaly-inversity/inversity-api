@@ -3,6 +3,7 @@
   "type": "module",
   "scripts": {
     "start": "bun run --watch main.ts",
+    "seed": "bun run src/db/seed/index.ts",
     "typecheck": "tsc"
   },
   "devDependencies": {
