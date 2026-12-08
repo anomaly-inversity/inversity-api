@@ -24,6 +24,14 @@ export const config = {
       process.env.AUTH_REFRESH_TOKEN_EXPIRE_IN || 604800,
     ),
   },
+  disk: {
+    s3: {
+      endpoint: process.env.S3_ENDPOINT || "http://localhost:9000",
+      region: process.env.S3_REGION || "asia-east-1",
+      accessId: process.env.S3_ACCESS_ID || "",
+      secretKey: process.env.S3_SECRET_KEY || "",
+    },
+  },
   isDevelopment() {
     return !this.app.env.toLowerCase().includes("prod");
   },
