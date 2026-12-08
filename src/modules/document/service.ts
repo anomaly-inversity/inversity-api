@@ -1,5 +1,6 @@
 import { db, documentsTable } from "@/db";
 import { s3Disk } from "@/util/disk";
+import { rabbitMQ } from "@/util/mq";
 
 interface GetDocuments {
   userId?: any;
@@ -45,11 +46,24 @@ export class DocumentService {
       throw new Error("File is not exists");
     }
 
-    const result = await db.insert(documentsTable).values({
-      userId: data.userId,
-      title: data.title,
-      filePath: data.filePath,
-    });
+    const [result] = await db
+      .insert(documentsTable)
+      .values({
+        userId: data.userId,
+        title: data.title,
+        filePath: data.filePath,
+      })
+      .returning();
+
+    await rabbitMQ.publish(
+      "document.topic",
+      "document.store",
+      Buffer.from(
+        JSON.stringify({
+          documentId: result.id,
+        }),
+      ),
+    );
 
     return result;
   }

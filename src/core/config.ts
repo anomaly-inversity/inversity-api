@@ -31,6 +31,9 @@ export const config = {
       bucketName: process.env.S3_BUCKET || "inversity",
     },
   },
+  queue: {
+    endpoint: process.env.MQ_ENDPOINT || "http://localhost:5672",
+  },
   isDevelopment() {
     return !this.app.env.toLowerCase().includes("prod");
   },

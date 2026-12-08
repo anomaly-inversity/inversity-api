@@ -1,7 +1,8 @@
 import { config as loadEnv } from "dotenv";
 import { s3Disk } from "./disk";
+import { rabbitMQ } from "./mq";
 
-export function lifespan() {
+export async function lifespan() {
   try {
     const envRes = loadEnv();
     if (envRes.error) {
@@ -19,4 +20,7 @@ export function lifespan() {
   } catch (_) {
     console.log("bucket already exist");
   }
+
+  await rabbitMQ.createChannel();
+  console.log("create queue channel");
 }
