@@ -29,16 +29,21 @@ export function documentController() {
     )
     .post(
       "/",
-      async ({ user, body }) => {
-        const result = await service.create({
-          userId: user?.id as any,
-          title: body.title,
-          filePath: body.filePath,
-        });
+      async ({ user, body, set }) => {
+        try {
+          const result = await service.create({
+            userId: user?.id as any,
+            title: body.title,
+            filePath: body.filePath,
+          });
 
-        return api.success("Document created", {
-          document: result,
-        });
+          return api.success("Document created", {
+            document: result,
+          });
+        } catch (err: any) {
+          set.status = 400;
+          return api.fail(err?.message);
+        }
       },
       {
         detail: doc.detail("Create Document"),

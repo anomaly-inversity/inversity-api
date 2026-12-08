@@ -4,6 +4,7 @@ export interface SuccessResponse<T = any> {
 }
 
 export interface FailResponse {
+  message: string;
   errors: string[];
 }
 
@@ -14,8 +15,9 @@ export const api = {
       data,
     };
   },
-  fail(errors: string[]): FailResponse {
+  fail(message: string, errors: string[] = []): FailResponse {
     return {
+      message,
       errors,
     };
   },

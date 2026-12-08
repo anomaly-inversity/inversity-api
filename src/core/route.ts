@@ -7,17 +7,20 @@ import openapi, { fromTypes } from "@elysiajs/openapi";
 import Elysia from "elysia";
 import { config } from "./config";
 import { documentController } from "@/modules/document/controller";
+import { errorMiddleware } from "@/middleware/error";
 
 export function createRouter() {
   const app = new Elysia()
 
     .use(
-      logMiddleware()
-        .use(healthController())
-        .use(storageController())
-        .use(authController())
-        .use(profileController())
-        .use(documentController()),
+      logMiddleware().use(
+        errorMiddleware()
+          .use(healthController())
+          .use(storageController())
+          .use(authController())
+          .use(profileController())
+          .use(documentController()),
+      ),
     )
 
     .use(
