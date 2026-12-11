@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d946ecb2-cdc1-4daf-aea1-72d3e2e15bf8",
+  "prevIds": [
+    "bbac4c5e-7743-4276-8fe8-6ad9182be3b1"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "documents",
+        "thumbnailPath"
+      ],
+      "writes": [
+        "s|col|public.documents.thumbnailPath",
+        "n|col|public.documents.thumbnailPath",
+        "e|col|public.documents.thumbnailPath"
+      ],
+      "reads": [
+        "n|tbl|public.documents",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "documents",
+        "name": "thumbnailPath",
+        "type": "varchar",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
