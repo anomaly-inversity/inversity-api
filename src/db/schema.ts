@@ -39,6 +39,7 @@ export const documentsTable = pgTable("documents", {
     .references(() => usersTable.id),
   title: varchar().notNull(),
   filePath: varchar().notNull(),
+  fileSize: doublePrecision(),
   thumbnailPath: varchar(),
   aiSummary: text(),
   aiScore: doublePrecision(),
