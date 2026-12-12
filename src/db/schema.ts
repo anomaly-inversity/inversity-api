@@ -1,6 +1,7 @@
 import {
   doublePrecision,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -18,6 +19,13 @@ export const timestampsColumn = {
 };
 
 export const documentStatusEnum = pgEnum("documentStatusEnum", [
+  "pending",
+  "inProgress",
+  "failed",
+  "success",
+]);
+
+export const jobStatusEnum = pgEnum("jobStatusEnum", [
   "pending",
   "inProgress",
   "failed",
@@ -56,4 +64,15 @@ export const documentReviewsTable = pgTable("documentReviews", {
   aiScore: doublePrecision().notNull().default(0),
   page: integer().notNull().default(1),
   paragraph: integer().notNull().default(1),
+});
+
+export const jobsTable = pgTable("jobs", {
+  id: uuid().primaryKey().notNull().defaultRandom(),
+  progress: doublePrecision().notNull().default(0),
+  event: varchar().notNull(),
+  relatedEntity: varchar().notNull(),
+  relatedId: varchar().notNull(),
+  status: jobStatusEnum().notNull().default("pending"),
+  events: jsonb(),
+  ...timestampsColumn,
 });
