@@ -17,9 +17,11 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1186.0",
     "@aws-sdk/s3-request-presigner": "^3.1186.0",
+    "@elysiajs/cors": "^1.4.3",
     "@elysiajs/openapi": "^1.4.17",
     "amqplib": "^2.4.3",
     "bcrypt": "^6.0.0",
+    "better-auth": "^1.7.30",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^1.0.0-rc.6",
     "elysia": "1",

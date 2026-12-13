@@ -4,11 +4,11 @@ import { createRouter } from "@/core/route";
 import { lifespan } from "@/util/lifespan";
 
 function main() {
-  lifespan();
-
-  log.localStorage.run(new Map(), () => {
-    createRouter().listen(config.app.port, (server) => {
-      log.logger.info(`Application listening on ${server.url}`);
+  lifespan().then(() => {
+    log.localStorage.run(new Map(), () => {
+      createRouter().listen(config.app.port, (server) => {
+        log.logger.info(`Application listening on ${server.url}`);
+      });
     });
   });
 }

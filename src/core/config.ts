@@ -3,6 +3,7 @@ export const config = {
     name: process.env.APP_NAME || "Inversity",
     env: process.env.NODE_ENV || "development",
     port: Number(process.env.PORT || 8000),
+    base_url: process.env.BASE_URL || "http://localhost:8000",
   },
   log: {
     level: (process.env.LOG_LEVEL || "debug").toLowerCase(),
@@ -21,6 +22,10 @@ export const config = {
     refreshTokenExpireIn: Number(
       process.env.AUTH_REFRESH_TOKEN_EXPIRE_IN || 604800,
     ),
+    google: {
+      id: process.env.AUTH_GOOGLE_ID || "",
+      secret: process.env.AUTH_GOOGLE_SECRET || "",
+    },
   },
   disk: {
     s3: {
