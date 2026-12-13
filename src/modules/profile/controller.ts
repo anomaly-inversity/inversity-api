@@ -3,6 +3,7 @@ import { UpdateProfileInput } from "./schema";
 import { api } from "@/util/api";
 import { doc } from "@/util/doc";
 import { authMiddleware } from "@/middleware/auth";
+import { mapUser } from "./util";
 
 export function profileController() {
   return controller({
@@ -14,8 +15,13 @@ export function profileController() {
     .model("UpdateProfileInput", UpdateProfileInput)
     .get(
       "/",
-      ({ user }) => {
-        return api.success("Profile fetched", { profile: user });
+      ({ user, set }) => {
+        if (!user) {
+          set.status = 401;
+          return api.fail("Unauthorized");
+        }
+
+        return api.success("Profile fetched", { profile: mapUser(user) });
       },
       {
         detail: doc.detail("Get Profile"),
