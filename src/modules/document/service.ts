@@ -1,7 +1,7 @@
 import { db, documentsTable } from "@/db";
 import { s3Disk } from "@/util/disk";
 import { rabbitMQ } from "@/util/mq";
-import * as moment from "moment";
+import moment from "moment";
 
 interface GetDocuments {
   userId?: any;
@@ -34,7 +34,7 @@ export class DocumentService {
                 },
               ],
             }
-          : undefined,
+          : {},
       },
       orderBy: orderBy
         ? {
@@ -49,7 +49,7 @@ export class DocumentService {
                 ? "asc"
                 : "desc",
           }
-        : undefined,
+        : {},
     });
 
     return result;
