@@ -9,7 +9,7 @@ export const StorageInput = t.Object({
     delete: "delete",
   }),
   key: t.String(),
-  contentType: t.MaybeEmpty(t.String()),
+  contentType: t.Optional(t.MaybeEmpty(t.String())),
 });
 
 export type StorageInput = Static<typeof StorageInput>;

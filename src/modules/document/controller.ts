@@ -23,11 +23,11 @@ export function documentController() {
     .model("DocumentsParams", DocumentsParams)
     .get(
       "/",
-      async ({ user, params }) => {
+      async ({ user, query }) => {
         const result = await service.getAll({
           userId: user?.id,
-          orderBy: params.orderBy || undefined,
-          dateRange: (params.dateRange as [string, string]) || undefined,
+          orderBy: query.orderBy || undefined,
+          dateRange: query.dateRange || undefined,
         });
 
         return api.success("Documents fetched", {
@@ -35,7 +35,7 @@ export function documentController() {
         });
       },
       {
-        params: DocumentsParams,
+        query: "DocumentsParams",
         detail: doc.detail("Get Documents"),
         auth: true,
       },

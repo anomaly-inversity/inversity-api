@@ -1,10 +1,17 @@
 import { Static, t } from "elysia";
 
 export const DocumentsParams = t.Object({
-  orderBy: t.MaybeEmpty(
-    t.UnionEnum(["name-asc", "name-desc", "uploadedAt-asc", "uploadedAt-desc"]),
+  orderBy: t.Optional(
+    t.MaybeEmpty(
+      t.UnionEnum([
+        "name-asc",
+        "name-desc",
+        "uploadedAt-asc",
+        "uploadedAt-desc",
+      ]),
+    ),
   ),
-  dateRange: t.MaybeEmpty(t.Array(t.String(), { minItems: 2, maxItems: 2 })),
+  dateRange: t.Optional(t.MaybeEmpty(t.String())),
 });
 
 export const DocumentIDParams = t.Object({

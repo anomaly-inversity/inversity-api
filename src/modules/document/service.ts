@@ -6,7 +6,7 @@ import * as moment from "moment";
 interface GetDocuments {
   userId?: any;
   orderBy?: "name-asc" | "name-desc" | "uploadedAt-asc" | "uploadedAt-desc";
-  dateRange?: [string, string];
+  dateRange?: string;
 }
 
 interface GetOneDocument {
@@ -21,15 +21,16 @@ interface CreateDocument {
 
 export class DocumentService {
   async getAll({ userId, orderBy, dateRange }: GetDocuments = {}) {
+    const dateRanges = dateRange?.split(":");
     const result = await db.query.documentsTable.findMany({
       where: {
         userId,
-        createdAt: dateRange
+        createdAt: dateRanges
           ? {
               AND: [
                 {
-                  gte: moment(dateRange[0]).toDate(),
-                  lte: moment(dateRange[1]).toDate(),
+                  gte: moment(dateRanges[0]).toDate(),
+                  lte: moment(dateRanges[1]).toDate(),
                 },
               ],
             }
