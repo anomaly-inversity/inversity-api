@@ -1,9 +1,12 @@
 import { db, documentsTable } from "@/db";
 import { s3Disk } from "@/util/disk";
 import { rabbitMQ } from "@/util/mq";
+import * as moment from "moment";
 
 interface GetDocuments {
   userId?: any;
+  orderBy?: "name-asc" | "name-desc" | "uploadedAt-asc" | "uploadedAt-desc";
+  dateRange?: [string, string];
 }
 
 interface GetOneDocument {
@@ -17,11 +20,35 @@ interface CreateDocument {
 }
 
 export class DocumentService {
-  async getAll({ userId }: GetDocuments = {}) {
+  async getAll({ userId, orderBy, dateRange }: GetDocuments = {}) {
     const result = await db.query.documentsTable.findMany({
       where: {
         userId,
+        createdAt: dateRange
+          ? {
+              AND: [
+                {
+                  gte: moment(dateRange[0]).toDate(),
+                  lte: moment(dateRange[1]).toDate(),
+                },
+              ],
+            }
+          : undefined,
       },
+      orderBy: orderBy
+        ? {
+            title: !orderBy?.includes("name")
+              ? undefined
+              : orderBy?.includes("asc")
+                ? "asc"
+                : "desc",
+            createdAt: !orderBy?.includes("createdAt")
+              ? undefined
+              : orderBy?.includes("asc")
+                ? "asc"
+                : "desc",
+          }
+        : undefined,
     });
 
     return result;
