@@ -1,0 +1,73 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a3e0c0c5-733a-416f-b240-602e244b859b",
+  "prevIds": [
+    "51b2d1b0-b762-4808-8dd7-78bf762a5294"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_constraint",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|uq|public.users.users_name_key",
+        "n|uq|public.users.users_name_key",
+        "n|con|public.users.users_name_key",
+        "n|rel|public.users_name_key",
+        "s|uq|public.users.users_email_key",
+        "n|uq|public.users.users_email_key",
+        "n|con|public.users.users_email_key",
+        "n|rel|public.users_email_key"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "e|col|public.users.email"
+      ]
+    },
+    {
+      "statementType": "alter_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|uq|public.users.users_email_key"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.email",
+        "e|col|public.users.name"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.users.name"
+      ],
+      "sqlHash": "06311cc8eb45ddbc"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "uniques\u0000[\"public\",\"users\",\"users_name_key\"]",
+      "set": {
+        "name": "users_email_key"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "uniques\u0000[\"public\",\"users\",\"users_email_key\"]",
+      "set": {
+        "columns": [
+          "email"
+        ]
+      }
+    }
+  ]
+}

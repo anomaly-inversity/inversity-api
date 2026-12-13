@@ -34,8 +34,8 @@ export const jobStatusEnum = pgEnum("jobStatusEnum", [
 
 export const usersTable = pgTable("users", {
   id: uuid().primaryKey().notNull().defaultRandom(),
-  email: varchar().notNull(),
-  name: varchar().notNull().unique(),
+  email: varchar().notNull().unique(),
+  name: varchar().notNull(),
   password: text().notNull(),
   ...timestampsColumn,
 });

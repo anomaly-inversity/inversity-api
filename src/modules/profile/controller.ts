@@ -14,9 +14,8 @@ export function profileController() {
     .model("UpdateProfileInput", UpdateProfileInput)
     .get(
       "/",
-      ({ session }) => {
-        console.log(session);
-        return api.success("Profile fetched");
+      ({ user }) => {
+        return api.success("Profile fetched", { profile: user });
       },
       {
         detail: doc.detail("Get Profile"),
