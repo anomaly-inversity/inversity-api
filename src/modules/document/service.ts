@@ -1,6 +1,7 @@
 import { db, documentsTable } from "@/db";
 import { s3Disk } from "@/util/disk";
 import { rabbitMQ } from "@/util/mq";
+import { eq } from "drizzle-orm";
 import moment from "moment";
 
 interface GetDocuments {
@@ -17,6 +18,11 @@ interface CreateDocument {
   title: string;
   filePath: string;
   userId: string;
+}
+
+interface UpdateDocument {
+  id: string;
+  title?: string;
 }
 
 export class DocumentService {
@@ -64,6 +70,10 @@ export class DocumentService {
       },
     });
 
+    if (!result) {
+      throw new Error("Document not found");
+    }
+
     return result;
   }
 
@@ -83,16 +93,56 @@ export class DocumentService {
       })
       .returning();
 
+    await this.sendToJob(result.id);
+
+    return result;
+  }
+
+  async update(data: UpdateDocument) {
+    const document = await db.query.documentsTable.findFirst({
+      where: { id: data.id },
+    });
+
+    if (!document) {
+      throw new Error("Document not found");
+    }
+
+    if (data.title) {
+      document.title = data.title;
+    }
+
+    const [updatedDocument] = await db
+      .update(documentsTable)
+      .set(document)
+      .where(eq(documentsTable.id, document.id))
+      .returning();
+
+    return updatedDocument;
+  }
+
+  async rebuild({ id }: GetOneDocument) {
+    const document = await db.query.documentsTable.findFirst({
+      where: { id },
+    });
+
+    if (!document) {
+      throw new Error("Document not found");
+    }
+
+    await this.sendToJob(document.id);
+
+    return document;
+  }
+
+  async sendToJob(documentId: string) {
     await rabbitMQ.publish(
       "document.topic",
       "document.store",
       Buffer.from(
         JSON.stringify({
-          documentId: result.id,
+          documentId,
         }),
       ),
     );
-
-    return result;
   }
 }

@@ -5,6 +5,7 @@ import {
   CreateDocumentInput,
   DocumentIDParams,
   DocumentsParams,
+  UpdateDocumentInput,
 } from "./schema";
 import { doc } from "@/util/doc";
 import { authMiddleware } from "@/middleware/auth";
@@ -21,6 +22,7 @@ export function documentController() {
     .use(authMiddleware())
     .model("DocumentIDParams", DocumentIDParams)
     .model("CreateDocumentInput", CreateDocumentInput)
+    .model("UpdateDocumentInput", UpdateDocumentInput)
     .model("DocumentsParams", DocumentsParams)
     .get(
       "/",
@@ -81,6 +83,33 @@ export function documentController() {
         params: "DocumentIDParams",
         detail: doc.detail("Get Document Detail"),
         auth: true,
+      },
+    )
+    .patch(
+      "/:id",
+      async ({ body, params }) => {
+        const result = await service.update({
+          title: body.title,
+          id: params.id,
+        });
+
+        return api.success("Document updated", { document: result });
+      },
+      {
+        body: "UpdateDocumentInput",
+        params: "DocumentIDParams",
+        detail: doc.detail("Update Document"),
+      },
+    )
+    .post(
+      "/:id/rebuild",
+      async ({ params }) => {
+        const result = await service.rebuild({ id: params.id });
+        return api.success("Rebuild document in process", { document: result });
+      },
+      {
+        params: "DocumentIDParams",
+        detail: doc.detail("Rebuild Document"),
       },
     )
     .ws("/:id/job", {

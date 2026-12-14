@@ -23,6 +23,11 @@ export const CreateDocumentInput = t.Object({
   filePath: t.String(),
 });
 
+export const UpdateDocumentInput = t.Object({
+  title: t.String(),
+});
+
 export type DocumentsParams = Static<typeof DocumentsParams>;
 export type DocumentIDParams = Static<typeof DocumentIDParams>;
 export type CreateDocumentInput = Static<typeof CreateDocumentInput>;
+export type UpdateDocumentInput = Static<typeof UpdateDocumentInput>;
