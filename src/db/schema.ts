@@ -44,7 +44,7 @@ export const documentsTable = pgTable("documents", {
   id: uuid().primaryKey().notNull().defaultRandom(),
   userId: uuid()
     .notNull()
-    .references(() => usersTable.id),
+    .references(() => usersTable.id, { onDelete: "cascade" }),
   title: varchar().notNull(),
   filePath: varchar().notNull(),
   fileSize: doublePrecision(),
@@ -59,7 +59,7 @@ export const documentReviewsTable = pgTable("documentReviews", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   documentId: uuid()
     .notNull()
-    .references(() => documentsTable.id),
+    .references(() => documentsTable.id, { onDelete: "cascade" }),
   sentence: text().notNull(),
   aiScore: doublePrecision().notNull().default(0),
   page: integer().notNull().default(1),

@@ -1,0 +1,75 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d9b3e533-caaf-482c-8939-07691e802e8f",
+  "prevIds": [
+    "a3e0c0c5-733a-416f-b240-602e244b859b"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "documentReviews"
+      ],
+      "writes": [
+        "s|fk|public.documentReviews.documentReviews_documentId_documents_id_fkey",
+        "n|fk|public.documentReviews.documentReviews_documentId_documents_id_fkey",
+        "e|fk|public.documentReviews.documentReviews_documentId_documents_id_fkey",
+        "n|con|public.documentReviews.documentReviews_documentId_documents_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.documentReviews",
+        "n|sch|public",
+        "n|tbl|public.documents",
+        "n|sch|public",
+        "n|col|public.documentReviews.documentId",
+        "n|col|public.documents.id",
+        "e|uniqueness|public.documents.id"
+      ],
+      "sqlHash": "7ae2bedf400296f8"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "documents"
+      ],
+      "writes": [
+        "s|fk|public.documents.documents_userId_users_id_fkey",
+        "n|fk|public.documents.documents_userId_users_id_fkey",
+        "e|fk|public.documents.documents_userId_users_id_fkey",
+        "n|con|public.documents.documents_userId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.documents",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.documents.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ],
+      "sqlHash": "0a49f4b3e879f904"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"documentReviews\",\"documentReviews_documentId_documents_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"documents\",\"documents_userId_users_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    }
+  ]
+}

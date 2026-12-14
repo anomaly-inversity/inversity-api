@@ -1,0 +1,2 @@
+ALTER TABLE "documentReviews" DROP CONSTRAINT "documentReviews_documentId_documents_id_fkey", ADD CONSTRAINT "documentReviews_documentId_documents_id_fkey" FOREIGN KEY ("documentId") REFERENCES "documents"("id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "documents" DROP CONSTRAINT "documents_userId_users_id_fkey", ADD CONSTRAINT "documents_userId_users_id_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE;
