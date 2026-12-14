@@ -62,7 +62,7 @@ export class DocumentService {
               : orderBy?.includes("asc")
                 ? "asc"
                 : "desc",
-            createdAt: !orderBy?.includes("createdAt")
+            createdAt: !orderBy?.includes("uploadedAt")
               ? undefined
               : orderBy?.includes("asc")
                 ? "asc"
