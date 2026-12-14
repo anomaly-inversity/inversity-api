@@ -8,6 +8,7 @@ import {
 } from "./schema";
 import { doc } from "@/util/doc";
 import { authMiddleware } from "@/middleware/auth";
+import { redisSubscriber } from "@/util/redis";
 
 export function documentController() {
   const service = new DocumentService();
@@ -81,5 +82,16 @@ export function documentController() {
         detail: doc.detail("Get Document Detail"),
         auth: true,
       },
-    );
+    )
+    .ws("/:id/job", {
+      detail: doc.detail("Subscribe"),
+      params: "DocumentIDParams",
+      message: (ws) => {
+        const { params } = ws.data;
+        redisSubscriber.subscribe(`document:${params.id}`, (message) => {
+          const data = JSON.parse(message);
+          ws.send(data);
+        });
+      },
+    });
 }

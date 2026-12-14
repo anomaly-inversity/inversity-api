@@ -39,39 +39,47 @@ export function storageController() {
         body: StorageInput,
       },
     )
-    .get("/*", async (c) => {
-      let path = c.params["*"];
-      path = path.startsWith("/") ? path.slice(1) : path;
+    .get(
+      "/*",
+      async (c) => {
+        let path = c.params["*"];
+        path = path.startsWith("/") ? path.slice(1) : path;
 
-      try {
-        const res = await s3Disk.client.send(
-          new GetObjectCommand({
-            Bucket: s3Disk.bucketName,
-            Key: path,
-          }),
-        );
-
-        if (!res.Body) {
-          c.set.status = 404;
-          return api.fail("File not found");
-        }
-
-        return new Response(res.Body.transformToWebStream(), {
-          headers: {
-            "Content-Type": res.ContentType || "application/octet-stream",
-            ...(res.ContentLength && {
-              "Content-Length": res.ContentLength.toString(),
+        try {
+          const res = await s3Disk.client.send(
+            new GetObjectCommand({
+              Bucket: s3Disk.bucketName,
+              Key: path,
             }),
-            ...(res.ETag && { ETag: res.ETag }),
-          },
-        });
-      } catch (err: any) {
-        if (err.name === "NoSuchKey") {
-          c.set.status = 404;
-          return "File not found";
+          );
+
+          if (!res.Body) {
+            c.set.status = 404;
+            return api.fail("File not found");
+          }
+
+          return new Response(res.Body.transformToWebStream(), {
+            headers: {
+              "Content-Type": res.ContentType || "application/octet-stream",
+              ...(res.ContentLength && {
+                "Content-Length": res.ContentLength.toString(),
+              }),
+              ...(res.ETag && { ETag: res.ETag }),
+            },
+          });
+        } catch (err: any) {
+          if (err.name === "NoSuchKey") {
+            c.set.status = 404;
+            return "File not found";
+          }
+          c.set.status = 500;
+          return "Internal Server Error";
         }
-        c.set.status = 500;
-        return "Internal Server Error";
-      }
-    });
+      },
+      {
+        detail: {
+          hide: true,
+        },
+      },
+    );
 }

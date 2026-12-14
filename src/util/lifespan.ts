@@ -1,6 +1,7 @@
 import { config as loadEnv } from "dotenv";
 import { s3Disk } from "./disk";
 import { rabbitMQ } from "./mq";
+import { redisPublisher, redisSubscriber } from "./redis";
 
 export async function lifespan() {
   try {
@@ -23,4 +24,8 @@ export async function lifespan() {
 
   await rabbitMQ.createChannel();
   console.log("create queue channel");
+
+  await redisPublisher.connect();
+  await redisSubscriber.connect();
+  console.log("redis connected");
 }
