@@ -26,6 +26,9 @@ export const config = {
       id: process.env.AUTH_GOOGLE_ID || "",
       secret: process.env.AUTH_GOOGLE_SECRET || "",
     },
+    trustedOrigins: (process.env.AUTH_TRUSTED_ORIGINS || "")
+      .split(",")
+      .map((d) => d.trim()),
   },
   disk: {
     s3: {
