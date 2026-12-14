@@ -44,6 +44,7 @@ export function storageController() {
       async (c) => {
         let path = c.params["*"];
         path = path.startsWith("/") ? path.slice(1) : path;
+        path = decodeURIComponent(path);
 
         try {
           const res = await s3Disk.client.send(
