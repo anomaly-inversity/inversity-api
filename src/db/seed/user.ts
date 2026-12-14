@@ -17,7 +17,7 @@ export class UserSeeder implements Seeder {
     const [isExist] = await db
       .select()
       .from(usersTable)
-      .where(eq(usersTable.id, user.id));
+      .where(eq(usersTable.id, user.id as any));
 
     if (isExist) {
       console.log(`User ${user.email} already exist`);

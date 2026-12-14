@@ -23,16 +23,19 @@ export function authMiddleware() {
         if (!user) {
           const firstName = session.user.name.split(" ")[0];
 
-          await db.insert(usersTable).values({
-            email: session.user.email,
-            name: session.user.name,
-            password: password.hash(`${firstName.toLowerCase()}1234`),
-          });
+          [user] = await db
+            .insert(usersTable)
+            .values({
+              email: session.user.email,
+              name: session.user.name,
+              password: password.hash(`${firstName.toLowerCase()}1234`),
+            })
+            .returning();
         }
 
         return {
           session,
-          user,
+          user: user!,
         };
       },
     },

@@ -69,13 +69,11 @@ export function documentController() {
     )
     .get(
       "/:id",
-      async ({ user, params, set }) => {
-        const result = await service.getOne({ id: params.id });
-
-        if (result?.userId != user?.id) {
-          set.status = 403;
-          return api.fail("Access forbidden");
-        }
+      async ({ user, params }) => {
+        const result = await service.getOne({
+          id: params.id,
+          userId: user!.id,
+        });
 
         return api.success("Document detail fetched", { document: result });
       },
@@ -87,10 +85,11 @@ export function documentController() {
     )
     .patch(
       "/:id",
-      async ({ body, params }) => {
+      async ({ user, body, params }) => {
         const result = await service.update({
           title: body.title,
           id: params.id,
+          userId: user!.id,
         });
 
         return api.success("Document updated", { document: result });
@@ -99,17 +98,35 @@ export function documentController() {
         body: "UpdateDocumentInput",
         params: "DocumentIDParams",
         detail: doc.detail("Update Document"),
+        auth: true,
+      },
+    )
+    .delete(
+      "/:id",
+      async ({ params, user }) => {
+        const result = await service.delete({ id: params.id, userId: user.id });
+
+        return api.success("Document deleted", { document: result });
+      },
+      {
+        params: "DocumentIDParams",
+        detail: doc.detail("Delete Document"),
+        auth: true,
       },
     )
     .post(
       "/:id/rebuild",
-      async ({ params }) => {
-        const result = await service.rebuild({ id: params.id });
+      async ({ params, user }) => {
+        const result = await service.rebuild({
+          id: params.id,
+          userId: user.id,
+        });
         return api.success("Rebuild document in process", { document: result });
       },
       {
         params: "DocumentIDParams",
         detail: doc.detail("Rebuild Document"),
+        auth: true,
       },
     )
     .ws("/:id/job", {

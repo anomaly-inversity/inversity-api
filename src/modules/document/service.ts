@@ -12,6 +12,18 @@ interface GetDocuments {
 
 interface GetOneDocument {
   id: string;
+  userId: string;
+  withRelation?: boolean;
+}
+
+interface RebuildDocument {
+  id: string;
+  userId: string;
+}
+
+interface DeleteDocument {
+  id: string;
+  userId: string;
 }
 
 interface CreateDocument {
@@ -23,6 +35,7 @@ interface CreateDocument {
 interface UpdateDocument {
   id: string;
   title?: string;
+  userId: string;
 }
 
 export class DocumentService {
@@ -61,17 +74,23 @@ export class DocumentService {
     return result;
   }
 
-  async getOne({ id }: GetOneDocument) {
+  async getOne({ id, userId, withRelation = true }: GetOneDocument) {
     const result = await db.query.documentsTable.findFirst({
       where: { id },
-      with: {
-        user: true,
-        reviews: true,
-      },
+      with: withRelation
+        ? {
+            user: true,
+            reviews: true,
+          }
+        : undefined,
     });
 
     if (!result) {
       throw new Error("Document not found");
+    }
+
+    if (result.userId != userId) {
+      throw new Error("Access forbidden");
     }
 
     return result;
@@ -99,13 +118,11 @@ export class DocumentService {
   }
 
   async update(data: UpdateDocument) {
-    const document = await db.query.documentsTable.findFirst({
-      where: { id: data.id },
+    const document = await this.getOne({
+      id: data.id,
+      userId: data.userId,
+      withRelation: false,
     });
-
-    if (!document) {
-      throw new Error("Document not found");
-    }
 
     if (data.title) {
       document.title = data.title;
@@ -120,14 +137,27 @@ export class DocumentService {
     return updatedDocument;
   }
 
-  async rebuild({ id }: GetOneDocument) {
-    const document = await db.query.documentsTable.findFirst({
-      where: { id },
+  async delete(data: DeleteDocument) {
+    const document = await this.getOne({
+      id: data.id,
+      userId: data.userId,
+      withRelation: false,
     });
 
-    if (!document) {
-      throw new Error("Document not found");
-    }
+    const [deletedDocument] = await db
+      .delete(documentsTable)
+      .where(eq(documentsTable.id, document.id))
+      .returning();
+
+    return deletedDocument;
+  }
+
+  async rebuild(data: RebuildDocument) {
+    const document = await this.getOne({
+      id: data.id,
+      userId: data.userId,
+      withRelation: false,
+    });
 
     await this.sendToJob(document.id);
 
